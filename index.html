@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פירר ניהול ופיקוח בע"מ | ניהול ופיקוח פרויקטים</title>
+<meta name="description" content="פירר ניהול ופיקוח בע&quot;מ – פיקוח וניהול פרויקטים ברמה גבוהה מאוד. ניהול פרויקטי בנייה, פיקוח הנדסי, בקרת תקציב ולוחות זמנים.">
+<meta property="og:title" content="פירר ניהול ופיקוח בע&quot;מ">
+<meta property="og:description" content="פיקוח וניהול פרויקטים ברמה גבוהה מאוד">
+<meta property="og:url" content="https://firer.pro">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f1f33; --navy-2:#162b45; --ink:#1c2633; --muted:#5b6878;
+    --gold:#c9a24a; --gold-2:#e0bd6b; --bg:#f6f4ef; --card:#ffffff; --line:#e4e0d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Heebo',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:17px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+  header.solid{background:rgba(15,31,51,.97);box-shadow:0 2px 20px rgba(0,0,0,.25)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:12px;color:#fff}
+  .logo-mark{width:44px;height:44px;border:2px solid var(--gold);display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--gold)}
+  .logo-text b{display:block;font-size:20px;font-weight:800;letter-spacing:.5px;line-height:1.1}
+  .logo-text span{font-size:12.5px;color:#c8d0da;letter-spacing:1px}
+  .menu{display:flex;gap:30px;list-style:none}
+  .menu a{color:#e8ecf1;font-size:16px;font-weight:500;position:relative;padding:6px 0}
+  .menu a::after{content:"";position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--gold);transition:width .25s}
+  .menu a:hover::after{width:100%}
+  .btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:13px 30px;border:2px solid var(--gold);transition:.25s;font-size:16px;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--gold-2);border-color:var(--gold-2)}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;align-items:center;color:#fff;position:relative;overflow:hidden;
+    background:
+      linear-gradient(115deg,rgba(15,31,51,.96) 0%,rgba(15,31,51,.86) 55%,rgba(22,43,69,.7) 100%),
+      repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.04) 79px 80px),
+      repeating-linear-gradient(0deg,transparent 0 79px,rgba(255,255,255,.04) 79px 80px),
+      var(--navy);}
+  .hero::before{content:"";position:absolute;left:-120px;bottom:-120px;width:520px;height:520px;border:2px solid rgba(201,162,74,.25);transform:rotate(45deg)}
+  .hero::after{content:"";position:absolute;left:40px;bottom:60px;width:260px;height:260px;border:1px solid rgba(201,162,74,.18);transform:rotate(45deg)}
+  .hero-inner{position:relative;z-index:2;max-width:760px;padding-top:80px}
+  .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-weight:500;letter-spacing:2px;font-size:14px;margin-bottom:22px}
+  .eyebrow::before{content:"";width:40px;height:2px;background:var(--gold)}
+  .hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;line-height:1.15;margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{font-size:clamp(18px,2.2vw,22px);color:#cfd7e1;font-weight:300;margin-bottom:40px;max-width:620px}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap}
+
+  /* sections */
+  section{padding:110px 0}
+  .sec-head{max-width:680px;margin-bottom:60px}
+  .sec-head .eyebrow{margin-bottom:12px}
+  .sec-head h2{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.2;color:var(--navy);margin-bottom:16px}
+  .sec-head p{color:var(--muted);font-size:18px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+  .about-visual{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,var(--navy-2),var(--navy));overflow:hidden}
+  .about-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .about-visual .tag{position:absolute;bottom:0;right:0;background:var(--gold);color:var(--navy);padding:22px 30px;font-weight:800;font-size:20px;line-height:1.3}
+  .about-text p{color:var(--muted);margin-bottom:18px}
+  .checks{list-style:none;margin-top:28px;display:grid;gap:14px}
+  .checks li{display:flex;gap:14px;align-items:flex-start;font-weight:500}
+  .checks li::before{content:"";flex:0 0 22px;height:22px;margin-top:4px;background:var(--gold);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%)}
+
+  /* services */
+  #services{background:#fff}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .svc{border:1px solid var(--line);padding:40px 34px;background:var(--card);transition:.3s;position:relative}
+  .svc::before{content:"";position:absolute;top:0;right:0;width:0;height:3px;background:var(--gold);transition:width .35s}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,31,51,.1)}
+  .svc:hover::before{width:100%}
+  .svc .ic{width:58px;height:58px;display:grid;place-items:center;background:var(--navy);color:var(--gold);margin-bottom:24px}
+  .svc .ic svg{width:30px;height:30px}
+  .svc h3{font-size:21px;color:var(--navy);margin-bottom:10px;font-weight:700}
+  .svc p{color:var(--muted);font-size:16px}
+
+  /* values band */
+  .band{background:var(--navy);color:#fff;padding:90px 0}
+  .band .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .val{border-right:2px solid var(--gold);padding-right:22px}
+  .val h4{font-size:22px;margin-bottom:8px;color:var(--gold);font-weight:700}
+  .val p{color:#c3ccd7;font-size:16px}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;position:relative}
+  .steps::before{content:"";position:absolute;top:31px;right:10%;left:10%;height:2px;background:var(--line)}
+  .step{text-align:center;padding:0 14px;position:relative}
+  .step .n{counter-increment:s;width:64px;height:64px;margin:0 auto 22px;background:var(--bg);border:2px solid var(--gold);display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--navy);position:relative;z-index:1}
+  .step .n::before{content:counter(s,decimal-leading-zero)}
+  .step h4{color:var(--navy);font-size:18px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* projects */
+  #projects{background:#fff}
+  .proj{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--navy-2);color:#fff;display:flex;align-items:flex-end}
+  .proj .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s}
+  .proj:hover .ph{transform:scale(1.06)}
+  .proj .cap{position:relative;z-index:2;padding:28px;width:100%;background:linear-gradient(0deg,rgba(15,31,51,.95),rgba(15,31,51,0))}
+  .proj .cap small{color:var(--gold);font-weight:500;letter-spacing:1px}
+  .proj .cap h3{font-size:21px;font-weight:700}
+  .ph.p1{background:linear-gradient(135deg,#1d3557,#0f1f33)}
+  .ph.p2{background:linear-gradient(135deg,#2a3f5a,#14263d)}
+  .ph.p3{background:linear-gradient(135deg,#3a4a5e,#1a2a40)}
+  .ph svg{width:100%;height:100%;opacity:.35}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+  .c-item{display:flex;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+  .c-item .ic{width:50px;height:50px;background:var(--navy);color:var(--gold);display:grid;place-items:center;flex:0 0 50px}
+  .c-item .ic svg{width:22px;height:22px}
+  .c-item small{display:block;color:var(--muted);font-size:14px}
+  .c-item b{font-size:18px;color:var(--navy)}
+  form{background:#fff;padding:44px;border-top:4px solid var(--gold);box-shadow:0 20px 50px rgba(15,31,51,.08)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px;font-weight:500}
+  input,textarea,select{width:100%;padding:14px 16px;border:1px solid var(--line);background:var(--bg);font-family:inherit;font-size:16px;margin-bottom:18px;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+  textarea{min-height:120px;resize:vertical}
+  form .btn{width:100%}
+
+  footer{background:#0a1626;color:#8f9bab;padding:40px 0;font-size:15px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .wa{position:fixed;left:24px;bottom:24px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:60}
+  .wa svg{width:30px;height:30px;fill:#fff}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .menu{position:fixed;top:78px;right:0;left:0;background:var(--navy);flex-direction:column;gap:0;padding:10px 24px 24px;display:none}
+    .menu.open{display:flex}
+    .menu a{display:block;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .about-visual{aspect-ratio:16/10}
+    .grid-3{grid-template-columns:1fr 1fr}
+    .band .grid-4{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr;gap:30px}
+    .steps::before{display:none}
+    section{padding:80px 0}
+  }
+  @media (max-width:620px){
+    .grid-3,.band .grid-4,.row{grid-template-columns:1fr}
+    form{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="פירר ניהול ופיקוח">
+      <div class="logo-mark">פ</div>
+      <div class="logo-text"><b>פירר</b><span>ניהול ופיקוח בע"מ</span></div>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#about">אודות</a></li>
+      <li><a href="#services">שירותים</a></li>
+      <li><a href="#process">שיטת העבודה</a></li>
+      <li><a href="#projects">פרויקטים</a></li>
+      <li><a href="#contact">צור קשר</a></li>
+    </ul>
+    <a href="#contact" class="btn">לתיאום פגישה</a>
+    <button class="burger" id="burger" aria-label="תפריט">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="eyebrow">ניהול ופיקוח פרויקטים</div>
+      <h1>פיקוח וניהול פרויקטים <em>ברמה גבוהה מאוד</em></h1>
+      <p>אנחנו מלווים יזמים, בעלי נכסים ונציגויות דיירים מהשלב הראשון ועד המסירה. אנחנו שומרים על איכות הביצוע, על התקציב ועל לוחות הזמנים, כדי שהפרויקט שלכם יהיה בידיים הנכונות.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn">דברו איתנו</a>
+        <a href="#services" class="btn ghost">השירותים שלנו</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <div class="sec-head" style="margin-bottom:24px">
+        <div class="eyebrow">מי אנחנו</div>
+        <h2>שליטה מלאה בפרויקט. שקט נפשי ללקוח.</h2>
+      </div>
+      <p>פירר ניהול ופיקוח בע"מ מתמחה בניהול ובפיקוח הנדסי על פרויקטי בנייה. אנחנו מייצגים את האינטרס של הלקוח מול הקבלנים, המתכננים והרשויות, ומקפידים על כל פרט בדרך.</p>
+      <p>הגישה שלנו פשוטה: מעורבות אישית, דיווח שקוף ובקרה הדוקה בשטח. כך מונעים הפתעות, חוסכים כסף ומגיעים לתוצאה שעומדת בדרישות הגבוהות ביותר.</p>
+      <ul class="checks">
+        <li>ליווי צמוד ונוכחות קבועה באתר</li>
+        <li>בקרת תקציב ואישורי תשלום מסודרים לקבלנים</li>
+        <li>דוחות התקדמות שוטפים ושקיפות מלאה</li>
+        <li>ייצוג הלקוח מול כל הגורמים המעורבים</li>
+      </ul>
+    </div>
+    <div class="about-visual reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+        <g stroke="#c9a24a" stroke-width="1.2" fill="none" opacity=".55">
+          <rect x="90" y="150" width="120" height="300"/><rect x="220" y="90" width="110" height="360"/>
+          <path d="M90 190h120M90 230h120M90 270h120M90 310h120M90 350h120M90 390h120"/>
+          <path d="M220 130h110M220 170h110M220 210h110M220 250h110M220 290h110M220 330h110M220 370h110M220 410h110"/>
+          <path d="M150 150v300M275 90v360"/>
+          <path d="M40 450h330"/>
+          <path d="M60 450V40h150M60 40l-10 0M210 40v30"/>
+          <path d="M60 80l150-40M60 120l150-80" opacity=".6"/>
+        </g>
+      </svg>
+      <div class="tag">כל פרט.<br>כל שלב.</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">השירותים שלנו</div>
+      <h2>מעטפת מקצועית מלאה לפרויקט שלכם</h2>
+      <p>מהתכנון ועד קבלת המפתח, אנחנו מנהלים ומפקחים על כל שלבי הביצוע.</p>
+    </div>
+    <div class="grid-3">
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>ניהול פרויקטים</h3><p>ניהול כולל של הפרויקט: תיאום בין כל הגורמים, קבלת החלטות וקידום הפרויקט עד להשלמתו.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 11l2 2 4-4"/></svg></div><h3>פיקוח הנדסי</h3><p>פיקוח צמוד על איכות הביצוע בשטח, התאמה לתוכניות, לתקנים ולמפרטים.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></div><h3>בקרת תקציב ותשלומים</h3><p>בדיקת חשבונות קבלנים, אישורי תשלום, מעקב חריגות ושליטה מלאה בעלויות.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>לוחות זמנים</h3><p>בניית לוח זמנים מפורט, מעקב שוטף אחר ההתקדמות והתרעה מוקדמת על עיכובים.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3>ניהול תכנון ומכרזים</h3><p>ריכוז צוות התכנון, הכנת כתבי כמויות, ניהול מכרזים ובחירת קבלנים.</p></div>
+      <div class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 7a4 4 0 1 1-6 3.5L3 17v4h4v-2h2v-2h2l1.5-1.5"/><circle cx="16" cy="8" r="1"/></svg></div><h3>מסירה וליווי דיירים</h3><p>ליווי עבודות גמר ושינויי דיירים, ביצוע מסירות ומעקב אחר תיקונים בתקופת הבדק.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap grid-4">
+    <div class="val reveal"><h4>מקצועיות</h4><p>ידע הנדסי ועמידה בסטנדרטים המחמירים ביותר.</p></div>
+    <div class="val reveal"><h4>שקיפות</h4><p>דיווח שוטף וברור. אתם תמיד יודעים מה קורה בפרויקט.</p></div>
+    <div class="val reveal"><h4>אמינות</h4><p>מחויבות מלאה לאינטרס של הלקוח בלבד.</p></div>
+    <div class="val reveal"><h4>יסודיות</h4><p>תשומת לב לכל פרט, מהיסודות ועד הגמר.</p></div>
+  </div>
+</div>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">שיטת העבודה</div>
+      <h2>תהליך מסודר, מהיום הראשון</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n"></div><h4>היכרות ואפיון</h4><p>הבנת הצרכים, היעדים והתקציב.</p></div>
+      <div class="step reveal"><div class="n"></div><h4>תכנון והיערכות</h4><p>ריכוז מתכננים, תקציב ולוח זמנים.</p></div>
+      <div class="step reveal"><div class="n"></div><h4>מכרז וקבלנים</h4><p>השוואת הצעות ובחירת הקבלן המתאים.</p></div>
+      <div class="step reveal"><div class="n"></div><h4>ביצוע ופיקוח</h4><p>פיקוח צמוד, בקרת איכות ואישורי תשלום.</p></div>
+      <div class="step reveal"><div class="n"></div><h4>מסירה</h4><p>בדיקות, מסירה ללקוח וליווי בתקופת הבדק.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">פרויקטים</div>
+      <h2>מבחר פרויקטים בניהולנו</h2>
+      <p>פרויקטים נבחרים שליווינו ומלווים כיום.</p>
+    </div>
+    <!-- להחלפה בתמונות ובפרטי פרויקטים אמיתיים -->
+    <div class="grid-3">
+      <div class="proj reveal"><div class="ph p1"><svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice"><g stroke="#c9a24a" fill="none"><rect x="70" y="60" width="70" height="150"/><rect x="150" y="30" width="80" height="180"/></g></svg></div><div class="cap"><small>מגורים</small><h3>שם הפרויקט</h3></div></div>
+      <div class="proj reveal"><div class="ph p2"><svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice"><g stroke="#c9a24a" fill="none"><rect x="60" y="90" width="180" height="120"/><path d="M60 130h180M60 170h180M120 90v120M180 90v120"/></g></svg></div><div class="cap"><small>התחדשות עירונית</small><h3>שם הפרויקט</h3></div></div>
+      <div class="proj reveal"><div class="ph p3"><svg viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice"><g stroke="#c9a24a" fill="none"><rect x="110" y="20" width="80" height="190"/><path d="M110 60h80M110 100h80M110 140h80M110 180h80"/></g></svg></div><div class="cap"><small>מסחר ומשרדים</small><h3>שם הפרויקט</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:30px">
+        <div class="eyebrow">צור קשר</div>
+        <h2>בואו נדבר על הפרויקט שלכם</h2>
+        <p>השאירו פרטים ונחזור אליכם בהקדם.</p>
+      </div>
+      <!-- פרטי קשר: להחליף בפרטים האמיתיים -->
+      <a class="c-item" href="tel:+972500000000"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small>טלפון</small><b dir="ltr">050-000-0000</b></div></a>
+      <a class="c-item" href="mailto:info@firer.pro"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16"/><path d="M2 6l10 7 10-7"/></svg></div><div><small>אימייל</small><b>info@firer.pro</b></div></a>
+      <div class="c-item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>כתובת</small><b>כתובת המשרד</b></div></div>
+    </div>
+    <form class="reveal" id="cform">
+      <div class="row">
+        <div><label for="n">שם מלא</label><input id="n" required></div>
+        <div><label for="p">טלפון</label><input id="p" type="tel" required></div>
+      </div>
+      <label for="e">אימייל</label><input id="e" type="email">
+      <label for="t">סוג הפרויקט</label>
+      <select id="t"><option>ניהול פרויקט</option><option>פיקוח הנדסי</option><option>התחדשות עירונית</option><option>ליווי דיירים</option><option>אחר</option></select>
+      <label for="m">פרטים נוספים</label><textarea id="m"></textarea>
+      <button class="btn" type="submit">שליחה</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> פירר ניהול ופיקוח בע"מ. כל הזכויות שמורות.</span>
+    <span>firer.pro</span>
+  </div>
+</footer>
+
+<!-- וואטסאפ: להחליף במספר האמיתי בפורמט בינלאומי -->
+<a class="wa" href="https://wa.me/972500000000" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<script>
+  const CONTACT_EMAIL = 'info@firer.pro';
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const h = document.querySelector('header');
+  const onScroll = () => h.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll); onScroll();
+  const menu = document.getElementById('menu');
+  document.getElementById('burger').onclick = () => menu.classList.toggle('open');
+  menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.getElementById('cform').onsubmit = e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value;
+    const body = `שם: ${v('n')}\nטלפון: ${v('p')}\nאימייל: ${v('e')}\nסוג פרויקט: ${v('t')}\n\n${v('m')}`;
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('פנייה מהאתר – ' + v('n'))}&body=${encodeURIComponent(body)}`;
+  };
+</script>
+</body>
+</html>
