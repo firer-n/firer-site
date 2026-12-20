@@ -15,7 +15,6 @@ document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click
 // טופס פנייה: אם הוגדר מזהה Formspree – נשלח ישירות למייל המשרד; אחרת נפתחת טיוטת מייל
 const FORMSPREE_ID='xyejnwqp'; // למשל 'xyzabcd' מתוך https://formspree.io/f/xyzabcd
 const form=document.getElementById('contact-form'),status=document.getElementById('form-status');
-if(FORMSPREE_ID){const n=form.querySelector('.form-note');if(n)n.textContent='הפנייה נשלחת ישירות למשרד. נחזור אליכם בהקדם.'}
 form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form),v=Object.fromEntries(fd);
 if(FORMSPREE_ID){const btn=form.querySelector('button[type=submit]');btn.disabled=true;status.textContent='שולח...';
  try{fd.append('_subject','פנייה מהאתר – '+v.type);const r=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',body:fd,headers:{Accept:'application/json'}});
