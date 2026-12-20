@@ -13,7 +13,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 const typeSel=document.querySelector('select[name=type]');
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.service;typeSel.value=[...typeSel.options].some(o=>o.value===v)?v:'אחר'}));
 // טופס פנייה: אם הוגדר מזהה Formspree – נשלח ישירות למייל המשרד; אחרת נפתחת טיוטת מייל
-const FORMSPREE_ID=''; // למשל 'xyzabcd' מתוך https://formspree.io/f/xyzabcd
+const FORMSPREE_ID='xyejnwqp'; // למשל 'xyzabcd' מתוך https://formspree.io/f/xyzabcd
 const form=document.getElementById('contact-form'),status=document.getElementById('form-status');
 if(FORMSPREE_ID){const n=form.querySelector('.form-note');if(n)n.textContent='הפנייה נשלחת ישירות למשרד. נחזור אליכם בהקדם.'}
 form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form),v=Object.fromEntries(fd);
