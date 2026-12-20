@@ -26,3 +26,6 @@ const body='שלום, אני מעוניין/ת לתאם פגישה בנושא '+
 status.textContent='טיוטת הפנייה נפתחה בתוכנת הדואר. נותר רק ללחוץ "שלח".';
 location.href='mailto:nd@firer.pro?subject='+encodeURIComponent('פנייה מהאתר – '+v.type)+'&body='+encodeURIComponent(body)});
 document.getElementById('year').textContent=new Date().getFullYear();
+// סימון הקישור הפעיל בתפריט לפי האזור שבמסך
+const navLinks=[...nav.querySelectorAll('a')];
+if('IntersectionObserver' in window){const ob=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)navLinks.forEach(l=>l.hash==='#'+e.target.id?l.setAttribute('aria-current','location'):l.removeAttribute('aria-current'))},{rootMargin:'-25% 0px -60% 0px'});document.querySelectorAll('main section[id]').forEach(s=>ob.observe(s))}
