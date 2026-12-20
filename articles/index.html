@@ -1,0 +1,46 @@
+---
+title: מאמרים וטיפים
+description: מאמרים, טיפים ורעיונות בנושא ניהול ופיקוח פרויקטי בנייה – מפירר ניהול ופיקוח בע״מ.
+---
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>{% include head.html %}</head>
+<body>
+{% include header.html %}
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<div class="kicker"><span></span> הידע שלנו</div>
+<h1>מאמרים, טיפים ורעיונות</h1>
+<p class="page-lead">מה כדאי לדעת לפני, במהלך ואחרי פרויקט בנייה – מניסיון השטח.</p>
+{% assign cats = site.posts | map: "category" | uniq %}
+{% if cats.size > 1 %}<div class="filter" role="group" aria-label="סינון">
+<button class="active" data-f="">הכול</button>{% for c in cats %}<button data-f="{{ c }}">{{ c }}</button>{% endfor %}
+</div>{% endif %}
+</div></section>
+<section class="section articles-list"><div class="wrap">
+{% if site.posts.size > 0 %}
+<div class="article-grid">
+{% for post in site.posts %}
+<a class="article-card" href="{{ post.url }}" data-cat="{{ post.category }}">
+{% if post.image %}<img src="{{ post.image }}" alt="" loading="lazy">{% endif %}
+<div class="article-card-body">
+<span class="tag">{{ post.category | default: "מאמר" }}</span>
+<h2>{{ post.title }}</h2>
+<p>{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</p>
+<span class="more">לקריאה ‹</span>
+</div></a>
+{% endfor %}
+</div>
+{% else %}
+<p class="empty">המאמרים הראשונים בדרך. בינתיים, <a href="/#contact">נשמח לענות על כל שאלה</a>.</p>
+{% endif %}
+</div></section>
+</main>
+{% include footer.html %}
+<script>
+document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.filter button').forEach(x=>x.classList.toggle('active',x===b));
+document.querySelectorAll('.article-card').forEach(c=>c.hidden=!!b.dataset.f&&c.dataset.cat!==b.dataset.f)}));
+</script>
+</body>
+</html>

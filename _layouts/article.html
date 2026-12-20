@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>{% include head.html %}</head>
+<body>
+{% include header.html %}
+<main id="main">
+<section class="page-hero"><div class="wrap narrow">
+<a class="back" href="/articles/">‹ כל המאמרים והטיפים</a>
+<div class="kicker"><span></span> {{ page.category | default: "מאמר" }}</div>
+<h1>{{ page.title }}</h1>
+<p class="meta">{{ page.date | date: "%d.%m.%Y" }}{% if page.read_time %} · {{ page.read_time }} דקות קריאה{% endif %}</p>
+</div></section>
+{% if page.image %}<div class="wrap narrow"><img class="article-cover" src="{{ page.image }}" alt="{{ page.image_alt | default: page.title }}"></div>{% endif %}
+<article class="wrap narrow article-body">
+{{ content }}
+</article>
+<section class="wrap narrow article-cta">
+<h2>יש לכם פרויקט?</h2>
+<p>נשמח לשמוע עליו ולחשוב יחד על הדרך הנכונה לקדם אותו.</p>
+<a class="button primary" href="/#contact">בואו נדבר</a>
+</section>
+</main>
+{% include footer.html %}
+</body>
+</html>

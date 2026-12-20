@@ -12,9 +12,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 // כרטיס שירות -> בחירת סוג פרויקט בטופס
 const typeSel=document.querySelector('select[name=type]');
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.service;typeSel.value=[...typeSel.options].some(o=>o.value===v)?v:'אחר'}));
-// טופס -> טיוטת מייל
-document.getElementById('contact-form').addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.currentTarget));
+// טופס פנייה: אם הוגדר מזהה Formspree – נשלח ישירות למייל המשרד; אחרת נפתחת טיוטת מייל
+const FORMSPREE_ID=''; // למשל 'xyzabcd' מתוך https://formspree.io/f/xyzabcd
+const form=document.getElementById('contact-form'),status=document.getElementById('form-status');
+if(FORMSPREE_ID){const n=form.querySelector('.form-note');if(n)n.textContent='הפנייה נשלחת ישירות למשרד. נחזור אליכם בהקדם.'}
+form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form),v=Object.fromEntries(fd);
+if(FORMSPREE_ID){const btn=form.querySelector('button[type=submit]');btn.disabled=true;status.textContent='שולח...';
+ try{fd.append('_subject','פנייה מהאתר – '+v.type);const r=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',body:fd,headers:{Accept:'application/json'}});
+  if(r.ok){form.reset();status.textContent='תודה! הפנייה התקבלה ונחזור אליכם בהקדם.'}else throw 0}
+ catch{status.textContent='משהו השתבש בשליחה. אפשר להתקשר אלינו: 02-590-1130'}
+ btn.disabled=false;return}
 const body='שלום, אני מעוניין/ת לתאם פגישה בנושא '+v.type+'.\n\nשם: '+v.name+'\nטלפון: '+v.phone+'\nאימייל: '+v.email+'\nפרטי הפרויקט: '+v.message;
-document.getElementById('form-status').textContent='טיוטת הפנייה נפתחה בתוכנת הדואר. נותר רק ללחוץ "שלח".';
+status.textContent='טיוטת הפנייה נפתחה בתוכנת הדואר. נותר רק ללחוץ "שלח".';
 location.href='mailto:nd@firer.pro?subject='+encodeURIComponent('פנייה מהאתר – '+v.type)+'&body='+encodeURIComponent(body)});
 document.getElementById('year').textContent=new Date().getFullYear();
