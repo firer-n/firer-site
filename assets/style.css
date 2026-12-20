@@ -114,3 +114,4 @@ html.a11y-contrast .hero-copy{width:100%}
 html.a11y-contrast .about-photo:after,html.a11y-contrast .feature-image:after,html.a11y-contrast .process:before{display:none}
 footer{padding-bottom:90px}
 @media(min-width:761px){footer{padding-bottom:30px}}
+.notfound{padding:110px 0 120px}
