@@ -19,8 +19,10 @@ if(FORMSPREE_ID){const n=form.querySelector('.form-note');if(n)n.textContent='ה
 form.addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData(form),v=Object.fromEntries(fd);
 if(FORMSPREE_ID){const btn=form.querySelector('button[type=submit]');btn.disabled=true;status.textContent='שולח...';
  try{fd.append('_subject','פנייה מהאתר – '+v.type);const r=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',body:fd,headers:{Accept:'application/json'}});
-  if(r.ok){form.reset();status.textContent='תודה! הפנייה התקבלה ונחזור אליכם בהקדם.'}else throw 0}
- catch{status.textContent='משהו השתבש בשליחה. אפשר להתקשר אלינו: 02-590-1130'}
+  if(r.ok){form.reset();status.textContent='תודה! הפנייה התקבלה ונחזור אליכם בהקדם.'}
+  else{const d=await r.json().catch(()=>({}));const errs=(d.errors||[]).map(x=>x.field==='email'?'כתובת האימייל אינה תקינה':x.message).filter(Boolean);
+   status.textContent=(errs.length?errs.join(' · ')+'. ':'משהו השתבש בשליחה. ')+'אפשר גם להתקשר: 02-590-1130'}}
+ catch{status.textContent='אין חיבור לרשת כרגע. אפשר להתקשר אלינו: 02-590-1130'}
  btn.disabled=false;return}
 const body='שלום, אני מעוניין/ת לתאם פגישה בנושא '+v.type+'.\n\nשם: '+v.name+'\nטלפון: '+v.phone+'\nאימייל: '+v.email+'\nפרטי הפרויקט: '+v.message;
 status.textContent='טיוטת הפנייה נפתחה בתוכנת הדואר. נותר רק ללחוץ "שלח".';
